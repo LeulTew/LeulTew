@@ -70,7 +70,7 @@ text{font-family:G,'Segoe UI',system-ui,sans-serif}${extra}
 
 function hero(calendar, air) {
   const W = 1200, H = 600, at = sun(now), [top, middle, low, far, near] = sky(at.height), night = at.height < -5;
-  const weeks = calendar.weeks.slice(-53), today = weeks.at(-1).contributionDays.at(-1);
+  const weeks = calendar.weeks.slice(-53);
   const most = Math.max(...weeks.flatMap(w => w.contributionDays.map(d => d.contributionCount)), 1);
   const days = [0, 1, 2, 3, 4, 5, 6].map(day => weeks.map(w => w.contributionDays.find(d => d.weekday === day)?.contributionCount ?? 0));
   const ridges = days.map((row, day) => {
@@ -79,7 +79,7 @@ function hero(calendar, air) {
     let line = `M0 ${y[0].toFixed(1)}`;
     for (let i = 1; i < y.length; i++) { const x = i * step, half = x - step / 2; line += `C${half.toFixed(1)} ${y[i - 1].toFixed(1)} ${half.toFixed(1)} ${y[i].toFixed(1)} ${x.toFixed(1)} ${y[i].toFixed(1)}`; }
     const fill = hex(far, near, (day / 6) ** 0.8);
-    return `<g class="r" style="animation-delay:${(day * 0.09).toFixed(2)}s"><path d="${line}H${W}V${H + 10}H0Z" fill="${fill}"/><path d="${line}H${W}" fill="none" stroke="${hex(fill, low, 0.5)}" stroke-width="1.4"/>${day === today.weekday ? `<circle class="p" cx="${W - 64}" cy="${y.at(-1)}" r="9" fill="#fff"/><circle cx="${W - 64}" cy="${y.at(-1)}" r="4.5" fill="#fff"/>` : ''}</g>`;
+    return `<g class="r" style="animation-delay:${(day * 0.09).toFixed(2)}s"><path d="${line}H${W}V${H + 10}H0Z" fill="${fill}"/><path d="${line}H${W}" fill="none" stroke="${hex(fill, low, 0.5)}" stroke-width="1.4"/></g>`;
   });
   const x = 90 + at.along * (W - 180), y = 352 - Math.sin(Math.PI * Math.min(1, Math.max(0, at.along))) * 112;
   const orb = night
@@ -105,7 +105,6 @@ ${style(`
 .c{animation:drift 80s ease-in-out infinite alternate}@keyframes drift{from{transform:translateX(-70px)}to{transform:translateX(110px)}}
 .b{transform:translate(860px,240px);animation:fly 46s linear infinite}@keyframes fly{from{transform:translate(-120px,255px)}to{transform:translate(1320px,120px)}}
 .w{animation:fall .9s linear infinite}@keyframes fall{from{transform:translate(18px,-80px)}to{transform:translate(-60px,260px)}}
-.p{transform-box:fill-box;transform-origin:center;animation:ping 2.6s ease-out infinite}@keyframes ping{from{transform:scale(.4);opacity:.9}to{transform:scale(2.6);opacity:0}}
 .glow{transform-box:fill-box;transform-origin:center;animation:glow 9s ease-in-out infinite}@keyframes glow{50%{transform:scale(1.09)}}`)}
 <defs><linearGradient id="k" x2="0" y2="1"><stop stop-color="${top}"/><stop offset=".45" stop-color="${middle}"/><stop offset=".72" stop-color="${low}"/></linearGradient>
 <radialGradient id="g"><stop stop-color="#fff0c4" stop-opacity=".75"/><stop offset=".35" stop-color="#ffdc9a" stop-opacity=".25"/><stop offset="1" stop-color="#ffdc9a" stop-opacity="0"/></radialGradient><filter id="f" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="7"/></filter><clipPath id="v"><rect width="${W}" height="${H}" rx="14"/></clipPath></defs>

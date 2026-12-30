@@ -1,6 +1,11 @@
 <a href="https://portifolio-leul.vercel.app"><img src="https://raw.githubusercontent.com/LeulTew/LeulTew/live/hero.svg" alt="Leul Tewodros. Machine learning, web, mobile and real-time graphics. A year of contributions drawn as seven ridges under the current sky over Addis Ababa." width="100%"></a>
 
-[Portfolio in 3D](https://portifolio-leul.vercel.app) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/leul-t-agonafer-861bb3336/) &nbsp;·&nbsp; [Telegram](https://t.me/fabbin) &nbsp;·&nbsp; [Email](mailto:leulman2@gmail.com)
+<p align="center">
+<a href="https://portifolio-leul.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/links/portfolio-dark.svg"><img src="./assets/links/portfolio-light.svg" alt="Portfolio in 3D" width="24%"></picture></a>
+<a href="https://www.linkedin.com/in/leul-t-agonafer-861bb3336/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/links/linkedin-dark.svg"><img src="./assets/links/linkedin-light.svg" alt="LinkedIn" width="24%"></picture></a>
+<a href="https://t.me/fabbin"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/links/telegram-dark.svg"><img src="./assets/links/telegram-light.svg" alt="Telegram" width="24%"></picture></a>
+<a href="mailto:leulman2@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/links/email-dark.svg"><img src="./assets/links/email-light.svg" alt="Email" width="24%"></picture></a>
+</p>
 
 <table>
 <tr>

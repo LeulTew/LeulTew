@@ -2,9 +2,12 @@ name: live
 
 on:
   schedule:
-    - cron: '7,27,47 * * * *'
+    - cron: '17 * * * *'
   push:
     branches: [main]
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/live.yml'
   workflow_dispatch:
 
 permissions:
@@ -18,9 +21,13 @@ concurrency:
 jobs:
   draw:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: scripts
       - name: Draw
         run: node scripts/render.mjs dist
         env:
@@ -37,6 +44,7 @@ jobs:
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live
       # Schedules in a quiet public repository are switched off after 60 days.
       - name: Stay scheduled
+        if: github.event_name != 'push'
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/live.yml/enable"
         env:
           GH_TOKEN: ${{ github.token }}
